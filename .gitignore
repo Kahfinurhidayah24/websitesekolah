@@ -1,0 +1,8 @@
+node_modules
+dist
+public/api/uploads/*
+!public/api/uploads/.htaccess
+!public/api/uploads/index.html
+
+# salinan api untuk mode dev (dibuat otomatis dari public/api)
+/api/

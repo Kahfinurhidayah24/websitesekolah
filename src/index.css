@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  /* Hijau hutan: diambil dari warna logo SDN Lubang Buaya 04 Pagi */
+  --color-forest-950: #03150a;
+  --color-forest-900: #062a15;
+  --color-forest-800: #0b3d20;
+  --color-forest-700: #14532d;
+  --color-brand: #009639;
+  --color-brand-dark: #00431f;
+
+  /* Krem hangat & emas sebagai aksen */
+  --color-cream-50: #fbfaf5;
+  --color-cream-100: #f5f3ea;
+  --color-cream-200: #ebe7d6;
+  --color-gold-400: #f5b82e;
+  --color-gold-500: #e6a30f;
+
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(6 42 21 / 0.04), 0 8px 24px -8px rgb(6 42 21 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(6 42 21 / 0.05), 0 18px 40px -12px rgb(6 42 21 / 0.18);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fadeIn: fadeIn 0.3s ease-out both;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Judul section ---- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgb(0 150 57 / 0.09);
+    color: var(--color-forest-700);
+    border: 1px solid rgb(0 150 57 / 0.18);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .eyebrow-gold {
+    background: rgb(245 184 46 / 0.14);
+    color: #8a5a00;
+    border-color: rgb(245 184 46 / 0.35);
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-forest-900);
+  }
+  .title-rule {
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-brand), var(--color-gold-400));
+  }
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #475569;
+  }
+
+  /* ---- Kartu ---- */
+  .card {
+    background: #fff;
+    border: 1px solid rgb(6 42 21 / 0.07);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgb(0 150 57 / 0.3);
+  }
+
+  /* ---- Tombol ---- */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.875rem;
+    color: #1a1200;
+    background: linear-gradient(135deg, #ffd25a, var(--color-gold-400) 55%, #eaa512);
+    box-shadow: 0 8px 22px -6px rgb(230 163 15 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 28px -6px rgb(230 163 15 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #fff;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* ---- Pola latar halus ---- */
+  .bg-dots {
+    background-image: radial-gradient(rgb(6 42 21 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .bg-dots-light {
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  /* Section: jarak vertikal seragam, tanpa garis pemisah kasar */
+  .section {
+    position: relative;
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+  }
+  .section-cream { background-color: var(--color-cream-50); }
+  .section-white { background-color: #fff; }
+  .section-mist  { background: linear-gradient(180deg, #f1f8f3 0%, #f7fbf8 100%); }
+}
+
+/* ---- Animasi muncul saat di-scroll ---- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Scrollbar tipis bernuansa hijau */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb {
+  background: #86c79a;
+  border-radius: 999px;
+  border: 2px solid var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand);
+}
+
+/* ---- Efek saat ditekan ---- */
+/* Tombol & tautan berbentuk tombol mengecil sedikit saat ditekan, lalu memantul kembali. */
+button:not(:disabled),
+[role="button"],
+.btn-gold,
+.btn-ghost,
+a[class*="rounded-"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, filter, translate, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+button:not(:disabled):active,
+[role="button"]:active,
+.btn-gold:active,
+.btn-ghost:active,
+a[class*="rounded-"]:active {
+  scale: 0.94;
+  filter: brightness(0.96);
+  transition-duration: 0.08s;
+}
+/* Kartu yang bisa diklik: tekanan lebih halus. */
+article.cursor-pointer:active,
+div.cursor-pointer:active {
+  scale: 0.985;
+  transition: scale 0.1s ease;
+}
+
+/* Riak gelombang dari titik tekan */
+.ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.25) 45%, transparent 70%);
+  transform: scale(0);
+  opacity: 1;
+  animation: ripple 0.65s ease-out forwards;
+}
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active, [role="button"]:active, .btn-gold:active, .btn-ghost:active, a[class*="rounded-"]:active { scale: 1; filter: none; }
+  .ripple-wave { display: none; }
+}
